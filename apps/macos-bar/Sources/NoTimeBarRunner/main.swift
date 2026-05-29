@@ -1,3 +1,9 @@
 import NoTimeBarApp
 
-runNoTimeBarApp()
+@main
+struct NoTimeBarRunner {
+    @MainActor
+    static func main() {
+        runNoTimeBarApp()
+    }
+}

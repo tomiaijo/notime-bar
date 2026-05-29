@@ -1,9 +1,14 @@
 import AppKit
 import NoTimeBarCore
 
+@MainActor
+private var retainedAppDelegate: AppDelegate?
+
+@MainActor
 public func runNoTimeBarApp() {
     let app = NSApplication.shared
     let delegate = AppDelegate()
+    retainedAppDelegate = delegate
     app.delegate = delegate
     app.setActivationPolicy(.accessory)
     app.run()
