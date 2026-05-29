@@ -1,8 +1,8 @@
+import NoTimeBarCore
 import XCTest
-@testable import NoTimeBarApp
 
 @MainActor
-final class NoTimeStoreTests: XCTestCase {
+final class NoTimeStoreTests: XCTestCase, @unchecked Sendable {
     func testLoginStoresTokenAndRefreshesSnapshot() async {
         let tokenStore = MemoryTokenStore()
         let service = FakeNoTimeCoreService()
@@ -28,7 +28,7 @@ final class NoTimeStoreTests: XCTestCase {
     }
 }
 
-final class MemoryTokenStore: TokenStoring {
+final class MemoryTokenStore: TokenStoring, @unchecked Sendable {
     var token: String?
 
     init(token: String? = nil) {
@@ -59,11 +59,7 @@ struct FakeNoTimeCoreService: NoTimeCoreServicing {
     func refresh(endpoint: String, token: String) async throws -> DashboardSnapshot {
         _ = endpoint
         _ = token
-        return DashboardSnapshot(
-            accountName: "Test",
-            todayHours: 2.5,
-            weekHours: 10,
-            entries: [])
+        return DashboardSnapshot(accountName: "Test", todayHours: 2.5, weekHours: 10, entries: [])
     }
 
     func sendAssistantMessage(

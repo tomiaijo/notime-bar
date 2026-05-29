@@ -1,4 +1,5 @@
 import AppKit
+import NoTimeBarCore
 
 public func runNoTimeBarApp() {
     let app = NSApplication.shared

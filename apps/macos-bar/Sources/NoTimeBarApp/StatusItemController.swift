@@ -1,4 +1,5 @@
 import AppKit
+import NoTimeBarCore
 import SwiftUI
 
 @MainActor

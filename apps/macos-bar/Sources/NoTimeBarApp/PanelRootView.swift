@@ -1,3 +1,5 @@
+import AppKit
+import NoTimeBarCore
 import SwiftUI
 
 struct PanelRootView: View {

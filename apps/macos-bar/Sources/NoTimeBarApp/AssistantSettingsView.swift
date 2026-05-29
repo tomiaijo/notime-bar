@@ -1,3 +1,4 @@
+import NoTimeBarCore
 import SwiftUI
 
 struct AssistantSettingsView: View {

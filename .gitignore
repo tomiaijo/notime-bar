@@ -1,7 +1,7 @@
-/target/
-/.build/
-/.swiftpm/
-/.dart_tool/
-/build/
+target/
+.build/
+.swiftpm/
+.dart_tool/
+build/
 *.xcuserstate
 *.DS_Store
