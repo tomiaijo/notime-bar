@@ -1,4 +1,3 @@
-import AppKit
 import NoTimeBarCore
 import SwiftUI
 
@@ -13,8 +12,10 @@ struct PanelRootView: View {
                 LoginView(store: self.store)
             }
         }
-        .padding(16)
-        .frame(width: 620, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(width: CGFloat(NoTimeMenuLayout.contentWidth), alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var authenticatedContent: some View {
@@ -43,24 +44,6 @@ struct PanelRootView: View {
                     .foregroundStyle(.red)
                     .lineLimit(2)
             }
-
-            HStack(spacing: 12) {
-                Button("Refresh") {
-                    Task { await self.store.refresh() }
-                }
-                Button("Settings") {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-                }
-                Spacer()
-                Button("Logout") {
-                    self.store.logout()
-                }
-                Button("Quit") {
-                    NSApp.terminate(nil)
-                }
-            }
-            .buttonStyle(.plain)
-            .font(.footnote)
         }
     }
 }

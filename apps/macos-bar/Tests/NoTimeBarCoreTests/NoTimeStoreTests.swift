@@ -26,6 +26,10 @@ final class NoTimeStoreTests: XCTestCase, @unchecked Sendable {
 
         XCTAssertEqual(store.pendingAction?.message, "Confirm create?")
     }
+
+    func testMenuLayoutUsesCompactMenuWidth() async {
+        XCTAssertEqual(NoTimeMenuLayout.contentWidth, 420)
+    }
 }
 
 final class MemoryTokenStore: TokenStoring, @unchecked Sendable {

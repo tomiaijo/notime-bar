@@ -80,6 +80,10 @@ public struct AssistantServiceReply: Equatable, Sendable {
     }
 }
 
+public enum NoTimeMenuLayout {
+    public static let contentWidth = 420.0
+}
+
 #if canImport(Observation)
 @Observable
 #endif

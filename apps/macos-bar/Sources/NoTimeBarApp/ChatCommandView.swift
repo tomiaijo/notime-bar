@@ -9,9 +9,9 @@ struct ChatCommandView: View {
         HStack(spacing: 10) {
             TextField("Log time or ask about your week", text: self.$store.chatInput, axis: .vertical)
                 .textFieldStyle(.plain)
-                .font(.title3)
+                .font(.body)
                 .focused(self.$focused)
-                .lineLimit(1...3)
+                .lineLimit(1...2)
                 .onSubmit {
                     Task { await self.store.sendChatMessage() }
                 }
@@ -25,10 +25,10 @@ struct ChatCommandView: View {
             .keyboardShortcut(.defaultAction)
             .disabled(self.store.chatInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
         .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.black.opacity(0.08)))
         .onAppear {
             self.focused = true
